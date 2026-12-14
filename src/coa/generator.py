@@ -97,7 +97,8 @@ def worst_hazard_on(grid: GridMap, path: list[Cell]) -> Hazard | None:
 def wide_arc(grid: GridMap, start: Cell, end: Cell, hazard: Hazard) -> list[Cell] | None:
     """Go via one corner just outside the hazard's box, so the route never enters it.
 
-    Tries all four outside corners and keeps the quickest route that avoids the hazard.
+    Tries all four outside corners. Among routes that avoid this hazard, it prefers the one
+    with the least risk from all other hazards, then the quickest.
     """
     (x0, x1), (y0, y1) = hazard.x, hazard.y
     corners = [(x0 - 1, y0 - 1), (x0 - 1, y1 + 1), (x1 + 1, y0 - 1), (x1 + 1, y1 + 1)]
@@ -110,7 +111,11 @@ def wide_arc(grid: GridMap, start: Cell, end: Cell, hazard: Hazard) -> list[Cell
             options.append(path)
     if not options:
         return None
-    return min(options, key=lambda p: (grid.path_time(p), len(p)))
+
+    def risk(path: list[Cell]) -> float:
+        return sum(h.loss_chance for cell in path[1:] for h in grid.hazards_at(cell))
+
+    return min(options, key=lambda p: (risk(p), grid.path_time(p), len(p)))
 
 
 def compass(start: Cell, end: Cell) -> tuple[str, str]:

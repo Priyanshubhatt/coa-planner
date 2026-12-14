@@ -88,3 +88,10 @@ def test_tiny_grid_collapses_duplicates():
     plans = generate_plans(s)
     assert len(plans) == 1  # every generator finds the same one-step route
     assert plans[0].path == [(0, 0), (1, 0)]
+
+
+def test_wide_arc_prefers_a_route_clear_of_every_hazard():
+    s = load_scenario(EXAMPLE)
+    grid = GridMap(s)
+    arc = next(p for p in generate_plans(s) if p.name.startswith("Wide arc"))
+    assert all(not grid.hazards_at(c) for c in arc.path)

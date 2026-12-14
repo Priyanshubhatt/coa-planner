@@ -47,3 +47,12 @@ hazard covering that cell. The run then fails on time if the path is too slow, o
 casualties if too few units are left. `simulate_many` gives each plan a fresh
 `random.Random(seed)`, so all plans face the same sequence of random numbers (a fairer
 comparison), and the same seed always reproduces the same numbers.
+
+## T8: scorer
+`score_plan` turns a list of runs into the metrics (success rate, average units lost, average
+time over successful runs, and failure counts by cause). `rank` sorts by success, then losses,
+then time. `explain` writes the text from those numbers with no LLM: each non-winning plan gets
+one sentence naming its main weakness. `analyze` chains generate -> simulate -> score -> rank ->
+explain and is the single entry point used by the CLI and the API. While testing, the wide arc
+turned out to cross the same patrol cells as an edge route and produce identical numbers, so it
+now prefers a corner whose route avoids every hazard.
