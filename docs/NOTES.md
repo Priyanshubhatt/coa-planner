@@ -22,3 +22,8 @@ inside the grid, what does it cost to step into it (2 if rough, else 1), which h
 and which cells are next to it (4-way movement). Rough rows and columns are stored as sets so
 each lookup is constant time. The start cell costs nothing; each cell entered after it costs its
 step.
+
+## T4: example scenario
+`scenarios/example_convoy.yaml` is the plan's example: a 10 x 10 grid with an ambush zone in the
+middle, a light patrol on the east edge, and a rough northern ridge on row 9. One test checks its
+values, and a second test loads every file in `scenarios/`, so a broken example can never ship.

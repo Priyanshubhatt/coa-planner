@@ -1,0 +1,16 @@
+# Synthetic example. Coordinates are [x, y]: x is the column, y is the row.
+name: Example convoy
+grid: { width: 10, height: 10 }
+start: [0, 0]
+objective: [9, 9]
+units: 3
+min_units_to_succeed: 2
+time_limit: 26
+terrain:
+  rough:                    # costs 2 time units per step
+    - { row: 9 }            # northern ridge
+hazards:
+  - { name: central ambush zone, x: [3, 6], y: [3, 6], loss_chance: 0.10 }
+  - { name: east road patrol, x: [9, 9], y: [3, 6], loss_chance: 0.03 }
+seed: 42
+runs: 1000
