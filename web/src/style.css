@@ -112,3 +112,26 @@ tbody tr:hover {
   padding: 0.75rem;
   line-height: 1.4;
 }
+
+.sensitivity {
+  margin-top: 1.5rem;
+}
+
+.sensitivity h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.sensitivity p {
+  margin-top: 0;
+  color: #555;
+}
+
+.sensitivity td:nth-child(3),
+.sensitivity th:nth-child(3) {
+  text-align: left;
+}
+
+tr.changed {
+  background: #fff6e0;
+}

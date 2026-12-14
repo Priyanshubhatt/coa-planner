@@ -76,3 +76,21 @@ export async function analyze(scenario: unknown): Promise<Analysis> {
   if (!response.ok) throw new Error(await readError(response));
   return response.json();
 }
+
+export interface SensitivityRow {
+  assumption: string;
+  change: string;
+  new_winner: string;
+  winner_changed: boolean;
+  plans_moved: number;
+}
+
+export async function fetchSensitivity(scenario: Scenario): Promise<SensitivityRow[]> {
+  const response = await fetch(`${API_BASE}/sensitivity`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(scenario),
+  });
+  if (!response.ok) throw new Error(await readError(response));
+  return response.json();
+}

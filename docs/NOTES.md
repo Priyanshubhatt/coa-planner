@@ -99,3 +99,12 @@ steps, sample output, how each module works, the scenario format, how it is test
 "what this does not model" section, the synthetic-data statement and next steps. The screenshot
 was taken with headless Edge from the Docker build, so it shows exactly what `docker compose up`
 serves.
+
+## T15: stretch: sensitivity view
+`sensitivity.py` asks "which assumption, if it were wrong, would change the ranking most?" It
+makes one change at a time (each hazard's loss chance halved or doubled, the time limit 20%
+lower or higher), re-runs `analyze` with the same seed, and counts how many plans changed
+position and whether the winner changed. It is available as `--sensitivity` on the CLI,
+`POST /sensitivity` in the API, and a button on the web page. On the example, the time limit
+is the assumption that matters. The other stretch goals (replay, LLM helper) were left out on
+purpose.

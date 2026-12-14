@@ -70,3 +70,24 @@ def test_cors_allows_the_dev_server():
         headers={"Origin": "http://localhost:5173", "Access-Control-Request-Method": "POST"},
     )
     assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+
+def test_sensitivity_endpoint():
+    response = client.post("/sensitivity", json=example_json())
+    assert response.status_code == 200
+    rows = response.json()
+    assert len(rows) == 6  # 2 hazards x 2 directions + 2 time-limit changes
+    assert {"assumption", "change", "new_winner", "winner_changed", "plans_moved"} <= set(rows[0])
+
+
+def test_sensitivity_rejects_invalid_scenario():
+    data = example_json()
+    data["runs"] = 0
+    assert client.post("/sensitivity", json=data).status_code == 422
+
+
+def test_returned_scenario_can_be_sent_back():
+    # The web page sends /analyze's "scenario" (with nulls filled in) to /sensitivity.
+    returned = client.post("/analyze", json=example_json()).json()["scenario"]
+    assert client.post("/sensitivity", json=returned).status_code == 200
+    assert client.post("/analyze", json=returned).status_code == 200

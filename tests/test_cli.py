@@ -28,3 +28,10 @@ def test_cli_reports_bad_file(tmp_path, capsys):
 def test_cli_reports_missing_file(capsys):
     assert main(["does-not-exist.yaml"]) == 1
     assert "error" in capsys.readouterr().err
+
+
+def test_cli_sensitivity(capsys):
+    assert main([str(EXAMPLE), "--sensitivity"]) == 0
+    out = capsys.readouterr().out
+    assert "Sensitivity" in out
+    assert "time limit, 20% lower: 26 -> 21" in out

@@ -2,6 +2,7 @@ import yaml from "js-yaml";
 import { useEffect, useState } from "react";
 import { analyze, fetchScenarios, type Analysis, type ExampleScenario } from "./api";
 import { GridView, PLAN_COLOURS } from "./GridView";
+import { Sensitivity } from "./Sensitivity";
 
 export function App() {
   const [examples, setExamples] = useState<ExampleScenario[]>([]);
@@ -126,6 +127,7 @@ export function App() {
                 </tbody>
               </table>
               <pre className="explanation">{result.explanation}</pre>
+              <Sensitivity key={JSON.stringify(result.scenario)} scenario={result.scenario} />
             </>
           )}
         </section>

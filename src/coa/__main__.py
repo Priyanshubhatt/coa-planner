@@ -7,6 +7,7 @@ import sys
 
 from coa.loader import ScenarioError, load_scenario
 from coa.scorer import Analysis, analyze
+from coa.sensitivity import sensitivity
 
 
 def format_table(analysis: Analysis) -> str:
@@ -24,6 +25,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="coa", description="Rank courses of action.")
     parser.add_argument("scenario", help="path to a scenario YAML file")
     parser.add_argument("--seed", type=int, help="override the scenario's seed")
+    parser.add_argument(
+        "--sensitivity", action="store_true", help="also show which assumption matters most"
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -42,6 +46,12 @@ def main(argv: list[str] | None = None) -> int:
     print(format_table(analysis))
     print()
     print(analysis.explanation)
+    if args.sensitivity:
+        print()
+        print("Sensitivity (one assumption changed at a time, most disruptive first):")
+        for v in sensitivity(scenario):
+            winner = f"new winner: {v.new_winner}" if v.winner_changed else "same winner"
+            print(f"- {v.assumption}, {v.change}: {winner}, {v.plans_moved} plan(s) moved")
     return 0
 
 
