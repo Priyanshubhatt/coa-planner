@@ -27,3 +27,8 @@ step.
 `scenarios/example_convoy.yaml` is the plan's example: a 10 x 10 grid with an ambush zone in the
 middle, a light patrol on the east edge, and a rough northern ridge on row 9. One test checks its
 values, and a second test loads every file in `scenarios/`, so a broken example can never ship.
+
+## T5: CI
+GitHub Actions runs the same three checks I run locally (`ruff check`, `ruff format --check`,
+`pytest`) on every push to main and every pull request, against Python 3.11 and 3.12. If a
+commit breaks a test or the style rules, the badge goes red before anyone else sees it.
