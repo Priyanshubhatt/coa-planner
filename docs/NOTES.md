@@ -40,3 +40,10 @@ diagonal, and a Dijkstra search where entering a hazard cell adds `100 x loss_ch
 step cost. Each one is a simple, separate idea, so the simulator has real alternatives to
 compare. On a tiny or empty map several generators can give the same route, so fewer than
 three plans is possible there.
+
+## T7: simulator
+`simulate_once` walks a path: on every cell entered, each surviving unit rolls against each
+hazard covering that cell. The run then fails on time if the path is too slow, otherwise on
+casualties if too few units are left. `simulate_many` gives each plan a fresh
+`random.Random(seed)`, so all plans face the same sequence of random numbers (a fairer
+comparison), and the same seed always reproduces the same numbers.
