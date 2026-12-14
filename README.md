@@ -34,6 +34,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 
 python -m coa scenarios/example_convoy.yaml   # ranking in the terminal
+python -m coa scenarios/example_convoy.yaml --sensitivity
 pytest                                         # tests
 uvicorn coa.api:app --port 8000                # API
 ```
@@ -87,8 +88,14 @@ scenario.yaml -> loader -> generator -> simulator -> scorer -> CLI / API -> web 
 4. **Scoring** ([`scorer.py`](src/coa/scorer.py)): success rate, average units lost, average
    time over successful runs, and failures counted by cause. Plans are ranked by success, then
    losses, then time. The explanation is built from those numbers; no LLM is involved.
-5. **Interfaces**: a CLI ([`__main__.py`](src/coa/__main__.py)), a FastAPI service
-   ([`api.py`](src/coa/api.py)) with `GET /health`, `GET /scenarios` and `POST /analyze`, and
+5. **Sensitivity** ([`sensitivity.py`](src/coa/sensitivity.py)): changes one assumption at a
+   time (each hazard's loss chance halved or doubled, the time limit 20% lower or higher),
+   re-runs the analysis with the same seed, and reports which change moves the ranking most.
+   On the example, the winner never changes; the time limit is the assumption that matters,
+   because a tighter limit rules out the slower safe route.
+6. **Interfaces**: a CLI ([`__main__.py`](src/coa/__main__.py)), a FastAPI service
+   ([`api.py`](src/coa/api.py)) with `GET /health`, `GET /scenarios`, `POST /analyze` and
+   `POST /sensitivity`, and
    a one-page React + TypeScript app in [`web/`](web/).
 
 The engine (`models` through `scorer`) never imports the API or the web code, so it can be
@@ -117,7 +124,7 @@ runs: 1000                           # 1 to 10,000; units x runs at most 100,000
 
 ## Testing
 
-`pytest` runs 89 tests: validation rules, grid lookups, that every generated plan is a valid
+`pytest` runs 97 tests: validation rules, grid lookups, that every generated plan is a valid
 one-step-at-a-time route, that the simulator is reproducible (same seed, same result; no
 hazards, 100% success; impossible time limit, 0% success), a hand-checked scoring example,
 the API endpoints, and edge cases such as unavoidable hazards and the largest grid. One test
@@ -136,12 +143,11 @@ web page, and builds the Docker image.
 - **An adversary that reacts.** Hazards are fixed probabilities; nothing adapts to the plan.
 - **Anything beyond movement.** No supply, communications, weather, visibility or timing
   between groups. One group follows one route; it cannot split up or change plan mid-route.
-- **Uncertainty in the inputs.** Loss chances are taken as exact; there is no sensitivity
-  analysis yet.
+- **Uncertainty in the inputs.** Loss chances are taken as exact. The sensitivity check
+  changes one assumption at a time, so it does not catch two assumptions being wrong together.
 
 ## Next steps
 
-- Sensitivity view: which assumption (a loss chance, the time limit) changes the ranking most.
 - Step-by-step replay of the best and worst runs.
 - Richer rules: diagonal movement, per-cell terrain, hazards that change over time.
 - Opponent behaviour that responds to the chosen route.
