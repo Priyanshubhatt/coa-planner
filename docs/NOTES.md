@@ -78,3 +78,9 @@ SVG with north at the top (so y is flipped), hazards shaded by loss chance, roug
 hatched, and each route in a colour-blind-safe colour, nudged slightly so routes that share
 cells stay visible. Hovering a table row highlights its route. The text box accepts YAML or
 JSON because `js-yaml` parses both before the JSON is sent to `/analyze`.
+
+## T12: Docker
+A two-stage `Dockerfile`: a Node stage builds the web page, then a slim Python 3.12 image
+installs the package and serves both the API and the built page from one uvicorn process, as a
+non-root user with a health check. `docker compose up` is the one command to run everything.
+`.dockerignore` keeps the virtual env, `node_modules` and git history out of the image.
