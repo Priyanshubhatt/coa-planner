@@ -70,3 +70,11 @@ files) and `/analyze`. The analyze body is taken as a plain dict and passed thro
 does not import the API; the dependency only points one way. CORS allows the Vite dev server,
 and in Docker the built web page is served from the same app. `units` is now capped at 100 so
 one request cannot tie up the server.
+
+## T11: web page
+A single React page (`web/src/App.tsx`) with a scenario picker, a text box, an Analyse button,
+loading and error states, a ranking table and the explanation. `GridView.tsx` draws the map as
+SVG with north at the top (so y is flipped), hazards shaded by loss chance, rough terrain
+hatched, and each route in a colour-blind-safe colour, nudged slightly so routes that share
+cells stay visible. Hovering a table row highlights its route. The text box accepts YAML or
+JSON because `js-yaml` parses both before the JSON is sent to `/analyze`.
