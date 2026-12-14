@@ -32,3 +32,11 @@ values, and a second test loads every file in `scenarios/`, so a broken example 
 GitHub Actions runs the same three checks I run locally (`ruff check`, `ruff format --check`,
 `pytest`) on every push to main and every pull request, against Python 3.11 and 3.12. If a
 commit breaks a test or the style rules, the badge goes red before anyone else sees it.
+
+## T6: plan generator
+`generator.py` builds five kinds of route and drops duplicates: a staircase diagonal, two
+L-shaped edge routes, a wide arc through a corner just outside the worst hazard on the
+diagonal, and a Dijkstra search where entering a hazard cell adds `100 x loss_chance` to the
+step cost. Each one is a simple, separate idea, so the simulator has real alternatives to
+compare. On a tiny or empty map several generators can give the same route, so fewer than
+three plans is possible there.
