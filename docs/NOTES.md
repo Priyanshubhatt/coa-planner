@@ -15,3 +15,10 @@ inside the grid, units >= min_units_to_succeed) sit in one `model_validator`. Un
 rejected so a typo cannot be silently ignored. `loader.py` reads YAML with `safe_load` (never
 runs code from the file) and turns pydantic's errors into one readable line per problem.
 Coordinates are `(x, y)`: x is the column, y is the row.
+
+## T3: grid
+`GridMap` wraps a scenario and answers the map questions the rest of the engine asks: is a cell
+inside the grid, what does it cost to step into it (2 if rough, else 1), which hazards cover it,
+and which cells are next to it (4-way movement). Rough rows and columns are stored as sets so
+each lookup is constant time. The start cell costs nothing; each cell entered after it costs its
+step.
