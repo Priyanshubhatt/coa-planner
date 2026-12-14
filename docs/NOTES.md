@@ -56,3 +56,9 @@ one sentence naming its main weakness. `analyze` chains generate -> simulate -> 
 explain and is the single entry point used by the CLI and the API. While testing, the wide arc
 turned out to cross the same patrol cells as an edge route and produce identical numbers, so it
 now prefers a corner whose route avoids every hazard.
+
+## T9: CLI
+`python -m coa <file>` loads a scenario, runs `analyze`, and prints a ranking table followed by
+the explanation. `--seed` overrides the file's seed, which is a quick way to check that the
+ranking stays the same across seeds. Bad or missing files print a clear error and exit with
+code 1 instead of a traceback.
