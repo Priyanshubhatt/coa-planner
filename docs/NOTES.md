@@ -84,3 +84,11 @@ A two-stage `Dockerfile`: a Node stage builds the web page, then a slim Python 3
 installs the package and serves both the API and the built page from one uvicorn process, as a
 non-root user with a health check. `docker compose up` is the one command to run everything.
 `.dockerignore` keeps the virtual env, `node_modules` and git history out of the image.
+
+## T14: edge cases and CI
+New tests cover an adjacent objective, harmless and unavoidable hazards, overlapping hazards
+(both apply), routes running south-west, the 50 x 50 maximum grid, and a check that the
+example's ranking keeps the same winner and loser across five seeds. Timing the largest
+allowed input (100 units x 10,000 runs) showed about a minute per request, so scenarios are now
+limited to units x runs <= 100,000. CI also type-checks and builds the web page and builds the
+Docker image.

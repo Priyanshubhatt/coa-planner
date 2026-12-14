@@ -9,6 +9,9 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Cell = tuple[int, int]
 
+# Simulation work grows with units x runs; this cap keeps one analysis to a few seconds.
+MAX_UNIT_RUNS = 100_000
+
 
 class StrictModel(BaseModel):
     """Base model that rejects unknown fields, so a typo in a scenario file is an error."""
@@ -84,6 +87,10 @@ class Scenario(StrictModel):
             raise ValueError(
                 f"units ({self.units}) must be >= min_units_to_succeed "
                 f"({self.min_units_to_succeed})"
+            )
+        if self.units * self.runs > MAX_UNIT_RUNS:
+            raise ValueError(
+                f"units x runs is {self.units * self.runs:,}; the limit is {MAX_UNIT_RUNS:,}"
             )
         for hz in self.hazards:
             if not (inside(hz.x[0], hz.y[0]) and inside(hz.x[1], hz.y[1])):
