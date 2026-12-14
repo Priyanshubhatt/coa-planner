@@ -7,3 +7,11 @@ Set up a `src/` layout package (`coa`), a `pyproject.toml` with only two runtime
 (pydantic, PyYAML) plus pytest and ruff for development, and a `.gitignore` that keeps `.env`
 and the virtual env out of git. The `src/` layout means tests run against the installed package,
 not whatever happens to be in the current folder.
+
+## T2: models and loader
+`models.py` describes a scenario as Pydantic models. Single-field rules (grid 2 to 50,
+probabilities 0 to 1, runs 1 to 10,000) are `Field` limits, and rules that compare fields (start
+inside the grid, units >= min_units_to_succeed) sit in one `model_validator`. Unknown keys are
+rejected so a typo cannot be silently ignored. `loader.py` reads YAML with `safe_load` (never
+runs code from the file) and turns pydantic's errors into one readable line per problem.
+Coordinates are `(x, y)`: x is the column, y is the row.
