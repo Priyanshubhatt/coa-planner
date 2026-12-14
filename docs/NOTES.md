@@ -92,3 +92,10 @@ example's ranking keeps the same winner and loser across five seeds. Timing the 
 allowed input (100 units x 10,000 runs) showed about a minute per request, so scenarios are now
 limited to units x runs <= 100,000. CI also type-checks and builds the web page and builds the
 Docker image.
+
+## T13: README
+The README covers: what the tool is, a screenshot, the one-command Docker run, the non-Docker
+steps, sample output, how each module works, the scenario format, how it is tested, an honest
+"what this does not model" section, the synthetic-data statement and next steps. The screenshot
+was taken with headless Edge from the Docker build, so it shows exactly what `docker compose up`
+serves.
