@@ -62,3 +62,11 @@ now prefers a corner whose route avoids every hazard.
 the explanation. `--seed` overrides the file's seed, which is a quick way to check that the
 ranking stays the same across seeds. Bad or missing files print a clear error and exit with
 code 1 instead of a traceback.
+
+## T10: API
+`api.py` is a thin FastAPI layer over the engine: `/health`, `/scenarios` (the bundled YAML
+files) and `/analyze`. The analyze body is taken as a plain dict and passed through
+`parse_scenario`, so the API gives the same readable messages as the CLI, as a 422. The engine
+does not import the API; the dependency only points one way. CORS allows the Vite dev server,
+and in Docker the built web page is served from the same app. `units` is now capped at 100 so
+one request cannot tie up the server.

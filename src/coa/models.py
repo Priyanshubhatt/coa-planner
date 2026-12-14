@@ -59,7 +59,7 @@ class Scenario(StrictModel):
     grid: Grid
     start: Cell
     objective: Cell
-    units: int = Field(ge=1)
+    units: int = Field(ge=1, le=100)
     min_units_to_succeed: int = Field(ge=1)
     time_limit: int = Field(gt=0)
     terrain: Terrain = Terrain()

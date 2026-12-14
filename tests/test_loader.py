@@ -51,6 +51,7 @@ def test_optional_fields_have_defaults():
         ({"min_units_to_succeed": 0}, "min_units_to_succeed"),
         ({"min_units_to_succeed": 4}, "units (3) must be >= min_units_to_succeed (4)"),
         ({"time_limit": 0}, "time_limit"),
+        ({"units": 101}, "units"),
         ({"runs": 0}, "runs"),
         ({"runs": 10_001}, "runs"),
         ({"unknown_field": 1}, "unknown_field"),

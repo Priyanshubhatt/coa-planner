@@ -9,12 +9,15 @@ description = "Course-of-action generator and scorer on synthetic grid scenarios
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
+    "fastapi>=0.110",
     "pydantic>=2.6",
     "pyyaml>=6",
+    "uvicorn>=0.29",
 ]
 
 [project.optional-dependencies]
 dev = [
+    "httpx>=0.27",
     "pytest>=8",
     "ruff>=0.6",
 ]
